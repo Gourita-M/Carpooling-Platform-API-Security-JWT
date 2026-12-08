@@ -1,6 +1,5 @@
-package org.carpooling.platform.config;
+package org.carpooling.platform.security;
 
-import org.carpooling.platform.service.impl.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
