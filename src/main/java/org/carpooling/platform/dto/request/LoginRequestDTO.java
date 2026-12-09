@@ -1,4 +1,12 @@
 package org.carpooling.platform.dto.request;
 
-public record LoginRequest() {
+import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotNull;
+
+public record LoginRequestDTO(
+        @NotNull
+        String email,
+        @NotNull
+        String password
+) {
 }
