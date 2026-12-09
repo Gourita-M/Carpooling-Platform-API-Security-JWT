@@ -2,6 +2,7 @@ package org.carpooling.platform.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.carpooling.platform.dto.request.LoginRequestDTO;
 import org.carpooling.platform.dto.request.RegisterRequestDTO;
 import org.carpooling.platform.dto.response.UserResponseDTO;
 import org.carpooling.platform.service.impl.AuthService;
@@ -25,5 +26,13 @@ public class AuthController {
     ){
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(authService.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(
+            @Valid @RequestBody LoginRequestDTO requestDTO
+    ){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Token hena");
     }
 }
