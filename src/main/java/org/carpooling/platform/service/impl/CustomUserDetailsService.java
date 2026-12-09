@@ -1,4 +1,4 @@
-package org.carpooling.platform.security;
+package org.carpooling.platform.service.impl;
 
 import org.carpooling.platform.entity.User;
 import org.carpooling.platform.repository.UserRepository;
