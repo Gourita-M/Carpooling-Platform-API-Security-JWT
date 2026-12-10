@@ -6,12 +6,19 @@ import org.carpooling.platform.dto.request.LoginRequestDTO;
 import org.carpooling.platform.dto.request.RegisterRequestDTO;
 import org.carpooling.platform.dto.response.UserResponseDTO;
 import org.carpooling.platform.service.impl.AuthService;
+import org.carpooling.platform.service.impl.JwtService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -19,6 +26,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
 
     @PostMapping("/register")
     public ResponseEntity<UserResponseDTO> create(
@@ -30,9 +39,28 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(
-            @Valid @RequestBody LoginRequestDTO requestDTO
-    ){
-        return ResponseEntity.status(HttpStatus.OK)
-                .body("Token hena");
+            @RequestBody LoginRequestDTO requestDTO
+    ) {
+
+        // 1. Authenticate email and password
+        Authentication authentication =
+                authenticationManager.authenticate(
+                        new UsernamePasswordAuthenticationToken(
+                                requestDTO.email(),
+                                requestDTO.password()
+                        )
+                );
+
+        // 2. Get authenticated user
+        UserDetails userDetails =
+                (UserDetails) authentication.getPrincipal();
+
+        // 3. Generate JWT
+        String token = jwtService.generateToken(userDetails);
+
+        // 4. Return JWT
+        return ResponseEntity.ok(
+                Map.of("token", token)
+        );
     }
 }
