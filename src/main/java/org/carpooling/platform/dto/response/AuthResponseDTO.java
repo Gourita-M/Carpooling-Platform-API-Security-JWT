@@ -1,4 +1,7 @@
 package org.carpooling.platform.dto.response;
 
-public class AuthResponseDTO {
+public record AuthResponseDTO(
+        String accessToken,
+        String refreshToken
+) {
 }
